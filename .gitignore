@@ -1,4 +1,4 @@
-data/
+/data/
 cache/
 
 # Byte-compiled / optimized / DLL files
@@ -224,3 +224,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# IntelliJ Platform
+.idea

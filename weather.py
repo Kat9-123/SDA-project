@@ -1,0 +1,30 @@
+import requests_cache
+import json
+
+OPENMETEO_API_URL = "https://archive-api.open-meteo.com/v1/archive"
+def get_raw_weather_data(latitude: float, longitude: float) -> str:
+    cache_session = requests_cache.CachedSession("cache/weatherdata.cache", expire_after=-1)
+    params = {
+        "latitude": latitude,
+        "longitude": longitude,
+        "start_date": "2022-01-01",
+        "end_date": "2022-12-31",
+        "daily": ["temperature_2m_mean"],
+        "timezone": "Europe/Berlin",
+    }
+    response = cache_session.get(OPENMETEO_API_URL, params)
+    if response.status_code != 200:
+        raise Exception(f"Failed to retrieve weather data: {response.text}")
+    return response.text
+
+def get_temperature_data(latitude: float, longitude: float) -> list[float]:
+    raw_data = get_raw_weather_data(latitude, longitude)
+    data = json.loads(raw_data)
+    temperatures = data["daily"]["temperature_2m_mean"]
+    return temperatures
+
+def test():
+    # Amsterdam
+    print(get_temperature_data(52.374, 4.8897))
+
+#test()

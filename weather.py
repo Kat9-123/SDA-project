@@ -1,5 +1,7 @@
 import requests_cache
 import json
+import logging
+logger = logging.getLogger(__name__)
 
 OPENMETEO_API_URL = "https://archive-api.open-meteo.com/v1/archive"
 def get_raw_weather_data(latitude: float, longitude: float) -> str:
@@ -15,6 +17,8 @@ def get_raw_weather_data(latitude: float, longitude: float) -> str:
     response = cache_session.get(OPENMETEO_API_URL, params)
     if response.status_code != 200:
         raise Exception(f"Failed to retrieve weather data: {response.text}")
+    if not response.from_cache:
+        logger.info(f"Retrieved {response.url}")
     return response.text
 
 def get_temperature_data(latitude: float, longitude: float) -> list[float]:
@@ -23,8 +27,6 @@ def get_temperature_data(latitude: float, longitude: float) -> list[float]:
     temperatures = data["daily"]["temperature_2m_mean"]
     return temperatures
 
-def test():
+if __name__ == "__main__":
     # Amsterdam
     print(get_temperature_data(52.374, 4.8897))
-
-#test()

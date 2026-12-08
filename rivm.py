@@ -34,6 +34,8 @@ class Municipality:
 class Rivm:
     """
     Class to handle RIVM GeoJSON data.
+    Use this class with the raw data loaded from the RIVM GeoJSON file.
+    It provides methods to access municipalities by name and to convert the data back to a dictionary for JSON serialization.
     """
 
     def __init__(self, data: dict):

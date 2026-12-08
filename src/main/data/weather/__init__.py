@@ -4,7 +4,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 OPENMETEO_API_URL = "https://archive-api.open-meteo.com/v1/archive"
-def get_raw_weather_data(latitude: float, longitude: float) -> str:
+def __get_raw_weather_data(latitude: float, longitude: float) -> str:
     cache_session = requests_cache.CachedSession("cache/weatherdata.cache", expire_after=-1)
     params = {
         "latitude": latitude,
@@ -21,12 +21,12 @@ def get_raw_weather_data(latitude: float, longitude: float) -> str:
         logger.info(f"Retrieved {response.url}")
     return response.text
 
-def get_temperature_data(latitude: float, longitude: float) -> list[float]:
-    raw_data = get_raw_weather_data(latitude, longitude)
+def get_daily_temperature_data(latitude: float, longitude: float) -> list[float]:
+    raw_data = __get_raw_weather_data(latitude, longitude)
     data = json.loads(raw_data)
     temperatures = data["daily"]["temperature_2m_mean"]
     return temperatures
 
 if __name__ == "__main__":
     # Amsterdam
-    print(get_temperature_data(52.374, 4.8897))
+    print(get_daily_temperature_data(52.374, 4.8897))

@@ -1,44 +1,34 @@
-import json
+import logging
+from pathlib import Path
 
-SRC = "data/rivm_2022_groenpercentage_kaart_per_gemeente.json"
-OUT_JSON = "gemeenten_groen.json"
+import rasterio
 
-def load_rivm(data: str) -> dict:
-    """
-    Load the RIVM GeoJSON from a file and return it as a dict.
-    """
-    with open(data, encoding="utf-8") as f:
-        return json.load(f)
+from src.main.data.municipalities.municipalities_loader import MunicipalitiesLoader
+from src.main.data.weather import get_daily_temperature_data
+logger = logging.getLogger(__name__)
 
-def convert_rivm_to_dict(raw: dict) -> dict:
-    """
-    Convert the RIVM GeoJSON to a dict keyed by municipality name.
-    """
-    features = {ft["properties"]["gm_naam"]: ft for ft in raw["features"]}
+GREENERY_DATASET_2022 = "data/rivm_20231221_groenkaart_10m_2022.tif"
 
-    # Safety check: duplicate names would silently overwrite entries
-    assert len(features) == len(raw["features"]), "duplicate gm_naam found"
+def municipalities_test():
+    municipalities_loader = MunicipalitiesLoader(2026, Path("./data"))
+    municipalities = municipalities_loader.load()
 
-    raw["features"] = features
-    return raw
+    municipalities_with_center_outside_borders = 0
+    for municipality in municipalities:
+        if not municipality.polygons.contains(municipality.center):
+            municipalities_with_center_outside_borders += 1
 
-def main():
-    """
-    Convert the RIVM GeoJSON to a dict keyed by municipality name, and write it to a JSON file.
-    """
-
-    # 1. Load the RIVM GeoJSON
-    raw = load_rivm(SRC)
-
-    # 2. Convert to dict keyed by municipality name
-    raw = convert_rivm_to_dict(raw)
-    features = raw["features"]
-
-    # 3. Write everything (features, geometry, CRS, metadata) to JSON
-    with open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(raw, f, ensure_ascii=False)
-
-    print(f"{len(features)} municipalities written")
+    print(f"Loaded {len(municipalities)} municipalities")
+    print(f"The first one is named {municipalities[0].name}")
+    print(f"There are {municipalities_with_center_outside_borders} municipalities with a center point outside the borders")
 
 if __name__ == "__main__":
-    main()
+    logging.basicConfig(filename="logs.log",
+                        format='%(asctime)s %(levelname)s: %(message)s',
+                        filemode='a', level=logging.INFO)
+
+    with rasterio.open(GREENERY_DATASET_2022) as src:
+        data = src.read(1)  # Read the first band
+        print(data[10000][10301])
+        print(data.shape)   # Dimensions (height, width)
+        print(src.profile)  # Metadata

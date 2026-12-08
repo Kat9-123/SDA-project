@@ -5,6 +5,8 @@ import rasterio
 
 from src.main.data.municipalities.municipalities_loader import MunicipalitiesLoader
 from src.main.data.weather import get_daily_temperature_data
+from src.main.data.combined_dataset import test_point
+
 logger = logging.getLogger(__name__)
 
 GREENERY_DATASET_2022 = "data/rivm_20231221_groenkaart_10m_2022.tif"
@@ -27,8 +29,4 @@ if __name__ == "__main__":
                         format='%(asctime)s %(levelname)s: %(message)s',
                         filemode='a', level=logging.INFO)
 
-    with rasterio.open(GREENERY_DATASET_2022) as src:
-        data = src.read(1)  # Read the first band
-        print(data[10000][10301])
-        print(data.shape)   # Dimensions (height, width)
-        print(src.profile)  # Metadata
+    test_point()

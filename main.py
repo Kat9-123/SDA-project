@@ -4,7 +4,7 @@ from pathlib import Path
 import rasterio
 
 from src.main.data.municipalities.municipalities_loader import MunicipalitiesLoader
-
+from src.main.data.weather import get_daily_temperature_data
 logger = logging.getLogger(__name__)
 
 GREENERY_DATASET_2022 = "data/rivm_20231221_groenkaart_10m_2022.tif"

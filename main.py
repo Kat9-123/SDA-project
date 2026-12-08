@@ -5,6 +5,7 @@ from pathlib import Path
 from src.main.data.municipalities.municipality_visualizer import MunicipalityVisualizer
 from src.main.data.municipalities.municipalities_loader import MunicipalitiesLoader
 from src.main.data.dataset import test_point
+from src.main.data.dataset.datapoint import Datapoint
 
 logger = logging.getLogger(__name__)
 
@@ -35,5 +36,4 @@ if __name__ == "__main__":
     logging.basicConfig(filename="logs.log",
                         format='%(asctime)s %(levelname)s: %(message)s',
                         filemode='a', level=logging.INFO)
-
     test_point()

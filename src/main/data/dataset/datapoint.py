@@ -1,25 +1,23 @@
 import json
-from pathlib import Path
 from statistics import mean
-from src.main.data.municipalities.municipalities_loader import MunicipalitiesLoader
 from src.main.data.municipalities.municipality import Municipality
-import logging
-import pickle
+
 
 DAYS_PER_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 
 class Datapoint():
-    def __init__(self, municipality: Municipality, greenery_pct: float, daily_temperatures: list[float]):
+    def __init__(self, municipality: Municipality, greenery_pct_mean: float, greenery_pct_stddev: float, daily_temperatures: list[float]):
         self.municipality = municipality
-        self.greenery_pct = greenery_pct
-        self.average_temp = mean(daily_temperatures)
-
+        self.greenery_pct_mean = greenery_pct_mean
+        self.greenery_pct_stddev = greenery_pct_stddev
         self.daily_temperatures = daily_temperatures
+
+        self.average_temp = mean(self.daily_temperatures)
+
         monthly_values = []
         start = 0
-
         for days in DAYS_PER_MONTH:
-            monthly_values.append(daily_temperatures[start:start + days])
+            monthly_values.append(self.daily_temperatures[start:start + days])
             start += days
         self.average_monthly_temps = list(map(mean, monthly_values))
 

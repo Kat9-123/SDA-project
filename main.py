@@ -2,6 +2,8 @@ import logging
 from pathlib import Path
 
 
+from src.main.data.dataset.dataset import Dataset
+from src.main.data.graphs import basic_plot
 from src.main.data.municipalities.municipality_visualizer import MunicipalityVisualizer
 from src.main.data.municipalities.municipalities_loader import MunicipalitiesLoader
 from src.main.data.dataset import test_point
@@ -36,4 +38,5 @@ if __name__ == "__main__":
     logging.basicConfig(filename="logs.log",
                         format='%(asctime)s %(levelname)s: %(message)s',
                         filemode='a', level=logging.INFO)
-    test_point()
+    dataset = Dataset()
+    basic_plot(dataset)

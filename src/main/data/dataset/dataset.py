@@ -51,11 +51,12 @@ class Dataset():
 
 
             if municipality.name not in greenery.data:
-                # Some municipalities have the province they are in, after their real name, in their municipality.name
+                # Some municipalities have the province they are in after their real name in their municipality.name
                 print(f"{municipality.name} Adjusted name", " ".join(municipality.name.split()[:-1]))
                 try:
                     greenery_entry = greenery.data[" ".join(municipality.name.split()[:-1])]
                 except:
+                    # ~3 municipalities are skipped right now
                     print("Failed to fetch greenery data. Skipping.")
                     continue
             else:

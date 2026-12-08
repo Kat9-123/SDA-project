@@ -1,11 +1,9 @@
 import logging
 from pathlib import Path
 
-import rasterio
 
 from src.main.data.municipalities.municipalities_loader import MunicipalitiesLoader
-from src.main.data.weather import get_daily_temperature_data
-from src.main.data.combined_dataset import test_point
+from src.main.data.dataset import test_point
 
 logger = logging.getLogger(__name__)
 

@@ -65,7 +65,7 @@ class Dataset():
         path = DATASET_CACHE_PATH.with_suffix(".data")
         with path.open("wb") as file:
             pickle.dump(self, file, protocol=pickle.HIGHEST_PROTOCOL)
-        print("Dataset is ready")
+        print("Dataset is ready and cached")
     def __iter__(self) -> Iterator[Datapoint]:
         return iter(self.datapoints)
     def __getitem__(self, i) -> Datapoint:

@@ -4,7 +4,7 @@ import requests
 from pathlib import Path
 import geopandas as gpd
 from src.main.data.municipalities.municipality import Municipality
-
+from src.main.data import download_dataset
 class MunicipalitiesLoader:
 
     def __init__(self, year: int, data_dir: Path):
@@ -27,25 +27,8 @@ class MunicipalitiesLoader:
             print(f"Municipalities dataset for {self.year} already downloaded")
             return
 
-        self.data_dir.mkdir(parents=True, exist_ok=True)
         print(f"Downloading municipalities dataset to {file_location}")
-
-        with requests.get(self.__get_dataset_url(), stream=True, timeout=60) as response:
-            response.raise_for_status()
-            total_size = int(response.headers.get("Content-Length", 0))
-
-            downloaded_size = 0
-            with open(file_location, "wb") as file:
-                for chunk in response.iter_content(chunk_size=8192):
-                    file.write(chunk)
-                    downloaded_size += len(chunk)
-
-                    if total_size > 0:
-                        progress = downloaded_size / total_size * 100
-                        downloaded_mb = downloaded_size / (2 ** 20)
-                        total_mb = total_size / (2 ** 20)
-                        print(f"\rProgress: {progress:.2f}% ({downloaded_mb:.1f}MB/{total_mb:.1f}MB)", end="", flush=True)
-
+        download_dataset(self.__get_dataset_url(), file_location)
         print("\nMunicipalities downloaded")
 
     def load(self) -> List[Municipality]:

@@ -1,12 +1,12 @@
 import json
 from pathlib import Path
 from typing import Any, Optional
-
 from shapely import Point
 from shapely.geometry import shape
 import geopandas as gpd
 from src.main.data.greenery.greenery_data_point import GreeneryDataPoint
-
+from src.main.data import download_dataset
+GREENERY_DATASET_URL = "https://data.rivm.nl/geo/ank/wfs?request=GetFeature&service=WFS&version=1.1.0&outputFormat=application%2Fjson&typeName=ank:rivm_2022_groenpercentage_kaart_per_buurt"
 GREENERY_DATASET_PATH = Path("./data/rivm_2022_groenpercentage_kaart_per_buurt.json")
 GREENERY_CACHE_PATH = Path("./cache/greenery.json")
 
@@ -64,10 +64,18 @@ class Greenery:
 
         return True
 
+    def __download_dataset(self):
+        download_dataset(GREENERY_DATASET_URL, GREENERY_DATASET_PATH)
     def __parse_dataset(self):
         """
         Parses the dataset into self.data_points and creates a cache
         """
+
+        if not GREENERY_DATASET_PATH.exists():
+            print("Greenery dataset not found. Downloading...")
+            self.__download_dataset()
+            print("Downloaded greenery dataset")
+
         with GREENERY_DATASET_PATH.open("r", encoding="utf-8") as file:
             dataset = json.load(file)
 

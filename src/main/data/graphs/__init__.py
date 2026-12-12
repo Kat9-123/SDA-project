@@ -7,14 +7,13 @@ import numpy as np
 def basic_plot(dataset: Dataset):
 
     plt.title("Latitude vs Temperature")
-    y = [i.municipality.center.y for i in dataset]
-    temp = [np.average(i.max_temperatures) for i in dataset]
+    y = [i.greenery_neighbourhood.center.y for i in dataset]
+    temp = [np.average(i.average_daytime_temperatures) for i in dataset]
     plt.scatter(y, temp)
     lin = linregress(y,temp)
     plt.plot([min(y), max(y)],[lin.intercept + lin.slope * min(y), lin.intercept + lin.slope * max(y)], c="r")
     print("p =", lin.pvalue, "r =", lin.rvalue)
     plt.show()
-
     plt.title("Greenery percentage vs Temperature")
     temp = [temp - (lin.intercept + lin.slope * lat) for lat,temp in zip(y,temp)]
     y = [i.greenery_pct_mean for i in dataset]

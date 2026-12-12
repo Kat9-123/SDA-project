@@ -1,4 +1,5 @@
 from src.main.data.municipalities.municipality import Municipality
+from src.main.data.greenery.greenery_data_point import GreeneryDataPoint
 import numpy as np
 
 DAYS_PER_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
@@ -6,8 +7,8 @@ DAYS_PER_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 DAYTIME_START_HOUR = 9
 DAYTIME_END_HOUR = 19
 class Datapoint():
-    def __init__(self, municipality: Municipality, greenery_pct_mean: float, greenery_pct_stddev: float, hourly_temperatures: np.array):
-        self.municipality = municipality
+    def __init__(self, greenery_neighbourhood: GreeneryDataPoint, greenery_pct_mean: float, greenery_pct_stddev: float, hourly_temperatures: np.array):
+        self.greenery_neighbourhood = greenery_neighbourhood
         self.greenery_pct_mean = greenery_pct_mean
         self.greenery_pct_stddev = greenery_pct_stddev
         self.hourly_temperatures = hourly_temperatures

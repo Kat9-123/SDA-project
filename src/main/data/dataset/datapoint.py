@@ -3,7 +3,10 @@ from src.main.data.greenery.greenery_data_point import GreeneryDataPoint
 import numpy as np
 
 DAYS_PER_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+MONTH_BOUNDS = np.cumsum([0] + DAYS_PER_MONTH)
 
+def split_into_months(data):
+    return [data[MONTH_BOUNDS[i]:MONTH_BOUNDS[i + 1]] for i in range(12)]
 DAYTIME_START_HOUR = 9
 DAYTIME_END_HOUR = 19
 class Datapoint():
@@ -15,7 +18,7 @@ class Datapoint():
 
         self.daytime_temperatures = hourly_temperatures[:, DAYTIME_START_HOUR:DAYTIME_END_HOUR + 1]
         self.average_daytime_temperatures = np.average(self.daytime_temperatures, axis=1)
-        self.max_temperatures = np.max(self.hourly_temperatures, axis=1)
-        assert len(self.max_temperatures) == 365
+        self.max_daily_temperatures = np.max(self.hourly_temperatures, axis=1)
+        assert len(self.max_daily_temperatures) == 365
         assert len(self.average_daytime_temperatures) == 365
 

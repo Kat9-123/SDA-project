@@ -2,6 +2,7 @@ import requests_cache
 import json
 import logging
 import time
+import numpy as np
 logger = logging.getLogger(__name__)
 
 OPENMETEO_API_URL = "https://archive-api.open-meteo.com/v1/archive"
@@ -13,7 +14,7 @@ def __get_raw_weather_data(latitude: float, longitude: float) -> str:
             "longitude": longitude,
             "start_date": "2022-01-01",
             "end_date": "2022-12-31",
-            "daily": ["temperature_2m_mean"],
+            "hourly": ["temperature_2m"],
             "timezone": "Europe/Berlin",
         }
         response = cache_session.get(OPENMETEO_API_URL, params)
@@ -28,12 +29,13 @@ def __get_raw_weather_data(latitude: float, longitude: float) -> str:
             logger.info(f"Retrieved {response.url}")
         return response.text
 
-def get_daily_temperature_data(latitude: float, longitude: float) -> list[float]:
+def get_hourly_temperature_data(latitude: float, longitude: float) -> list[float]:
     raw_data = __get_raw_weather_data(latitude, longitude)
     data = json.loads(raw_data)
-    temperatures = data["daily"]["temperature_2m_mean"]
+    temperatures = np.array(data["hourly"]["temperature_2m"])
+    assert len(temperatures) % 24 == 0
     return temperatures
 
 if __name__ == "__main__":
     # Amsterdam
-    print(get_daily_temperature_data(52.374, 4.8897))
+    print(get_hourly_temperature_data(52.374, 4.8897))

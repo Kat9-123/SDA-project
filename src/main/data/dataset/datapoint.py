@@ -1,31 +1,21 @@
-import json
-from statistics import mean
 from src.main.data.municipalities.municipality import Municipality
-
+from src.main.data.greenery.greenery_data_point import GreeneryDataPoint
+import numpy as np
 
 DAYS_PER_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 
+DAYTIME_START_HOUR = 9
+DAYTIME_END_HOUR = 19
 class Datapoint():
-    def __init__(self, municipality: Municipality, greenery_pct_mean: float, greenery_pct_stddev: float, daily_temperatures: list[float]):
-        self.municipality = municipality
+    def __init__(self, greenery_neighbourhood: GreeneryDataPoint, greenery_pct_mean: float, greenery_pct_stddev: float, hourly_temperatures: np.array):
+        self.greenery_neighbourhood = greenery_neighbourhood
         self.greenery_pct_mean = greenery_pct_mean
         self.greenery_pct_stddev = greenery_pct_stddev
-        self.daily_temperatures = daily_temperatures
+        self.hourly_temperatures = hourly_temperatures
 
-        self.average_temp = mean(self.daily_temperatures)
+        self.daytime_temperatures = hourly_temperatures[:, DAYTIME_START_HOUR:DAYTIME_END_HOUR + 1]
+        self.average_daytime_temperatures = np.average(self.daytime_temperatures, axis=1)
+        self.max_temperatures = np.max(self.hourly_temperatures, axis=1)
+        assert len(self.max_temperatures) == 365
+        assert len(self.average_daytime_temperatures) == 365
 
-        monthly_values = []
-        start = 0
-        for days in DAYS_PER_MONTH:
-            monthly_values.append(self.daily_temperatures[start:start + days])
-            start += days
-        self.average_monthly_temps = list(map(mean, monthly_values))
-
-        # WINTER GOES FROM DECEMBER 2022 TO FEBRUARY 2022!!
-        seasonal_values = [
-            monthly_values[11] + monthly_values[0] + monthly_values[1], # Winter
-            monthly_values[2] + monthly_values[3] + monthly_values[4],  # Spring
-            monthly_values[5] + monthly_values[6] + monthly_values[7],  # Summer
-            monthly_values[8] + monthly_values[9] + monthly_values[10], # Autumn
-        ]
-        self.average_seasonal_temps = list(map(mean, seasonal_values))

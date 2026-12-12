@@ -4,11 +4,11 @@ from typing import Any, Optional
 
 from shapely import Point
 from shapely.geometry import shape
-
+import geopandas as gpd
 from src.main.data.greenery.greenery_data_point import GreeneryDataPoint
 
-GREENERY_DATASET_PATH = Path("./data/rivm_2022_groenpercentage_kaart_per_buurt")
-GREENERY_CACHE_PATH = Path("./cache/greenery")
+GREENERY_DATASET_PATH = Path("./data/rivm_2022_groenpercentage_kaart_per_buurt.json")
+GREENERY_CACHE_PATH = Path("./cache/greenery.json")
 
 class Greenery:
     """
@@ -53,6 +53,8 @@ class Greenery:
         self.data_points = [
             GreeneryDataPoint(
                 id=point["id"],
+                neighbourhood_name=point["neighbourhood_name"],
+                municipality_name=point["municipality_name"],
                 center=Point(*point["center"]),
                 greenery_mean=point["greenery_mean"],
                 greenery_std=point["greenery_std"],
@@ -75,14 +77,21 @@ class Greenery:
             if properties["gm_naam"] not in self.municipalities and not len(self.municipalities) == 0:
                 continue
 
+
             geometry = shape(feature["geometry"])
+            centroid_4326 = gpd.GeoSeries(
+                [geometry.centroid], crs="EPSG:28992"
+            ).to_crs("EPSG:4326").iloc[0]
 
             data_point = GreeneryDataPoint(
                 id=properties["bu_code"],
-                center=geometry.centroid,
+                neighbourhood_name=properties["bu_naam"],
+                municipality_name=properties["gm_naam"],
+                center=centroid_4326,
                 greenery_mean=properties["_mean"],
                 greenery_std=properties["_stdev"],
             )
+
 
             self.data_points.append(data_point)
 
@@ -99,6 +108,8 @@ class Greenery:
             "data_points": [
                 {
                     "id": point.id,
+                    "neighbourhood_name": point.neighbourhood_name,
+                    "municipality_name": point.municipality_name,
                     "center": [point.center.x, point.center.y],
                     "greenery_mean": point.greenery_mean,
                     "greenery_std": point.greenery_std,

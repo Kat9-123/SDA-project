@@ -8,6 +8,8 @@ from src.main.data.dataset.datapoint import Datapoint
 from src.main.data.municipalities.municipalities_loader import MunicipalitiesLoader
 from src.main.data.greenery import Greenery
 from src.main.data.weather import get_hourly_temperature_data
+from src.main.data.greenery.greenery import Greenery
+from src.main import settings
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +39,7 @@ class Dataset():
         municipalities = municipalities_loader.load()
         print(f"Fetching temperature data for {sum(len(m.points) for m in municipalities)} points")
 
-        greenery = Greenery()
+        greenery = Greenery(settings.DATASET_SELECTED_MUNICIPALITIES)
         self.datapoints = []
 
         for municipality in municipalities:
@@ -52,20 +54,13 @@ class Dataset():
             hourly_temperatures /= len(municipality.points)
             hourly_temperatures = np.asarray(hourly_temperatures).reshape(365, 24)
 
-            if municipality.name not in greenery.data:
-                # Some municipalities have the province they are in after their real name in their municipality.name
-                print(f"{municipality.name} Adjusted name", " ".join(municipality.name.split()[:-1]))
-                try:
-                    greenery_entry = greenery.data[" ".join(municipality.name.split()[:-1])]
-                except:
-                    # ~3 municipalities are skipped right now
-                    print("Failed to fetch greenery data. Skipping.")
-                    continue
-            else:
-                greenery_entry = greenery.data[municipality.name]
+            greenery_data_point = greenery.get_municipality(municipality.name)
+            if greenery_data_point is None:
+                continue
 
-            mean_greenery = greenery_entry["_mean"]
-            stddev_greenery = greenery_entry["_stdev"]
+            mean_greenery = greenery_data_point.greenery_mean
+            stddev_greenery = greenery_data_point.greenery_std
+            # Center of buurt can be retrieved with greenery.center, returning a Shapely Point instance
             point = Datapoint(municipality, mean_greenery, stddev_greenery, hourly_temperatures)
             self.datapoints.append(point)
 

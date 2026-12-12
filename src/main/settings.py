@@ -21,3 +21,12 @@ MUNICIPALITY_RANDOM_POINTS_SAMPLING_SEED = 105321
 # giving more representative points. Polygons that have no area after
 # applying the buffer are ignored
 MUNICIPALITY_RANDOM_POINTS_SAMPLING_BUFFER_ZONE_METERS = 250
+
+# Only greenery data for the listed municipalities is loaded.
+# Leave empty to get all municipalities
+DATASET_SELECTED_MUNICIPALITIES = {
+    "Amsterdam",
+    "Utrecht",
+    "Purmerend",
+    "Zwolle",
+}

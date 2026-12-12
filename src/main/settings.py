@@ -3,7 +3,7 @@
 # of a municipality
 
 # Speaks for itself
-MUNICIPALITY_POINTS_PER_SQUARED_KM = 0.1
+MUNICIPALITY_POINTS_PER_SQUARED_KM = 0.01
 
 # Some municipalities have small loose polygons (e.g. Baarle-Nassau),
 # for which the points per square KM * area is < 1, so it is possible

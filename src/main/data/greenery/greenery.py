@@ -90,12 +90,12 @@ class Greenery:
             centroid_4326 = gpd.GeoSeries(
                 [geometry.centroid], crs="EPSG:28992"
             ).to_crs("EPSG:4326").iloc[0]
-
+            print(type(centroid_4326))
             data_point = GreeneryDataPoint(
                 id=properties["bu_code"],
                 neighbourhood_name=properties["bu_naam"],
                 municipality_name=properties["gm_naam"],
-                center=centroid_4326,
+                center=centroid_4326, # type: ignore
                 greenery_mean=properties["_mean"],
                 greenery_std=properties["_stdev"],
             )
@@ -133,7 +133,7 @@ class Greenery:
         alternative_name = " ".join(name.split()[:-1])
 
         for point in self.data_points:
-            if point.name == name or alternative_name == point.name:
+            if point.municipality_name == name or alternative_name == point.municipality_name:
                 return point
 
         return None

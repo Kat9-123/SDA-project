@@ -10,7 +10,7 @@ def split_into_months(data):
 DAYTIME_START_HOUR = 9
 DAYTIME_END_HOUR = 19
 class Datapoint():
-    def __init__(self, greenery_neighbourhood: GreeneryDataPoint, greenery_pct_mean: float, greenery_pct_stddev: float, hourly_temperatures: np.array):
+    def __init__(self, greenery_neighbourhood: GreeneryDataPoint, greenery_pct_mean: float, greenery_pct_stddev: float, hourly_temperatures: np.ndarray):
         self.greenery_neighbourhood = greenery_neighbourhood
         self.greenery_pct_mean = greenery_pct_mean
         self.greenery_pct_stddev = greenery_pct_stddev

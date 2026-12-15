@@ -40,7 +40,7 @@ class Dataset():
     def __compose_dataset(self):
         print("Composing dataset...")
 
-        greenery = Greenery({})
+        greenery = Greenery(set())
         print(f"Dataset contains {len(greenery.data_points)} neighbourhoods, of which {GREENERY_SAMPLE_SIZE} will be selected")
 
         self.datapoints = []

@@ -11,7 +11,6 @@ from src.main.data.dataset.datapoint import Datapoint
 
 logger = logging.getLogger(__name__)
 
-GREENERY_DATASET_2022 = "data/rivm_20231221_groenkaart_10m_2022.tif"
 
 def municipalities_test():
     municipalities_loader = MunicipalitiesLoader(2026, Path("./data"))
@@ -35,6 +34,7 @@ def municipalities_test():
     visualizer.visualize()
 
 if __name__ == "__main__":
+
     logging.basicConfig(filename="logs.log",
                         format='%(asctime)s %(levelname)s: %(message)s',
                         filemode='a', level=logging.INFO)

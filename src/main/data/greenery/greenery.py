@@ -90,7 +90,7 @@ class Greenery:
             centroid_4326 = gpd.GeoSeries(
                 [geometry.centroid], crs="EPSG:28992"
             ).to_crs("EPSG:4326").iloc[0]
-            print(type(centroid_4326))
+
             data_point = GreeneryDataPoint(
                 id=properties["bu_code"],
                 neighbourhood_name=properties["bu_naam"],

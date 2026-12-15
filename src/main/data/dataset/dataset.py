@@ -15,28 +15,28 @@ import random
 
 logger = logging.getLogger(__name__)
 
-DATASET_CACHE_PATH = Path("./cache/dataset")
+DATASET_CACHE_PATH = Path("./data/dataset.data")
 
 COORDINATE_DECIMAL_PLACES = 5
 YEAR_DAYS = 365
 
-GREENERY_SAMPLE_SIZE = 500
+GREENERY_SAMPLE_SIZE = 5000
 
 class Dataset():
     def __init__(self):
         self.datapoints: list[Datapoint] = []
 
-        if Path.exists(DATASET_CACHE_PATH.with_suffix(".data")):
+        if Path.exists(DATASET_CACHE_PATH):
             self.__load_dataset()
             return
         self.__compose_dataset()
 
     def __load_dataset(self):
         print("Loading dataset from cache")
-        path = DATASET_CACHE_PATH.with_suffix(".data")
-        with path.open("rb") as file:
+        with DATASET_CACHE_PATH.open("rb") as file:
             self.datapoints = pickle.load(file)
-
+        for point in self.datapoints:
+            point.setup()
     def __compose_dataset(self):
         print("Composing dataset...")
 
@@ -62,9 +62,10 @@ class Dataset():
             point = Datapoint(greenery_neighbourhood, mean_greenery, stddev_greenery, hourly_temperatures)
             self.datapoints.append(point)
 
-        path = DATASET_CACHE_PATH.with_suffix(".data")
-        with path.open("wb") as file:
+        with DATASET_CACHE_PATH.open("wb") as file:
             pickle.dump(self, file, protocol=pickle.HIGHEST_PROTOCOL)
+        for point in self.datapoints:
+            point.setup()
         print("Dataset is ready and cached")
     def __iter__(self) -> Iterator[Datapoint]:
         return iter(self.datapoints)

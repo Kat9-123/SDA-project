@@ -16,9 +16,10 @@ class Datapoint():
         self.greenery_pct_stddev = greenery_pct_stddev
         self.hourly_temperatures = hourly_temperatures
 
-        self.daytime_temperatures = hourly_temperatures[:, DAYTIME_START_HOUR:DAYTIME_END_HOUR + 1]
+
+    def setup(self):
+        self.daytime_temperatures = self.hourly_temperatures[:, DAYTIME_START_HOUR:DAYTIME_END_HOUR + 1]
         self.average_daytime_temperatures = np.average(self.daytime_temperatures, axis=1)
         self.max_daily_temperatures = np.max(self.hourly_temperatures, axis=1)
         assert len(self.max_daily_temperatures) == 365
         assert len(self.average_daytime_temperatures) == 365
-

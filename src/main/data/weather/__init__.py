@@ -20,16 +20,17 @@ def __get_raw_weather_data(latitude: float, longitude: float) -> str:
         response = cache_session.get(OPENMETEO_API_URL, params)
         if response.status_code != 200:
             if "Please try again in one minute" in response.text:
-                print("Rate limited. Waiting 60 seconds.")
-                time.sleep(65)
+                print("\nRate limited. Waiting 60 seconds.")
+                time.sleep(62)
                 continue
             else:
-                raise Exception(f"Failed to retrieve weather data: {response.text}")
+                print(f"Failed to retrieve weather data: {response.text}")
+                exit(1)
         if not response.from_cache:
             logger.info(f"Retrieved {response.url}")
         return response.text
 
-def get_hourly_temperature_data(latitude: float, longitude: float) -> list[float]:
+def get_hourly_temperature_data(latitude: float, longitude: float) -> np.ndarray:
     raw_data = __get_raw_weather_data(latitude, longitude)
     data = json.loads(raw_data)
     temperatures = np.array(data["hourly"]["temperature_2m"])

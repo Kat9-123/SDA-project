@@ -1,2 +1,3 @@
 # SDA-project
-Download Greenery by municipality: https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/fad5f00d-cdb8-45f4-a180-e813b3ae6c74 (ank:rivm_2022_groenpercentage_kaart_per_gemeente) and put it into the __data__ folder.
+The program will download the required data automatically by downloading the RIVM 2022 Greenery dataset and making API calls to Open Meteo.
+If a __dataset.data__ file is available in the data folder, that will be loaded instead.

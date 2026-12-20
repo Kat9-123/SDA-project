@@ -26,7 +26,6 @@ From all neighbourhoods, a random sample of 5000 (fixed seed) is used. Everythin
 ```
 .
 ├── main.py                 # Entry point
-├── rivm.py                 # Helper classes for the raw RIVM GeoJSON
 ├── requirements.txt        # Python dependencies
 ├── docs/                   # Presentation source (pptx)
 ├── data/                   # Datasets (see below)

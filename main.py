@@ -2,16 +2,17 @@ import logging
 from pathlib import Path
 
 
-from src.main.data.dataset.dataset import Dataset
-from src.main.data.graphs import plot_all
+from src.main.data.dataset.dataset import DATASET_CACHE_PATH, Dataset
+from src.main.data.graphs.temp_plots import temp_plots
 from src.main.data.municipalities.municipality_visualizer import MunicipalityVisualizer
 from src.main.data.municipalities.municipalities_loader import MunicipalitiesLoader
-from src.main.data.dataset import test_point
-from src.main.data.dataset.datapoint import Datapoint
 
 logger = logging.getLogger(__name__)
 
 
+
+"""At first we tried to use municipalities for the project, but since that was too coarse. In a municipality
+some places are far more greener than others, averaging out any cooling effect. This is why we switched to neighbourhoods."""
 def municipalities_test():
     municipalities_loader = MunicipalitiesLoader(2026, Path("./data"))
     municipalities = municipalities_loader.load()
@@ -38,5 +39,5 @@ if __name__ == "__main__":
     logging.basicConfig(filename="logs.log",
                         format='%(asctime)s %(levelname)s: %(message)s',
                         filemode='a', level=logging.INFO)
-    dataset = Dataset()
-    plot_all(dataset)
+
+    temp_plots(Dataset())

@@ -1,15 +1,12 @@
-import json
 import logging
 from pathlib import Path
 import numpy as np
 import pickle
 from collections.abc import Iterator
 from src.main.data.dataset.datapoint import Datapoint
-from src.main.data.municipalities.municipalities_loader import MunicipalitiesLoader
 from src.main.data.greenery.greenery import Greenery
 from src.main.data.weather import get_hourly_temperature_data
 from src.main.data.greenery.greenery import Greenery
-from src.main import settings
 from tqdm import tqdm
 import random
 

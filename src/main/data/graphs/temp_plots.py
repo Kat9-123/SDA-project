@@ -77,7 +77,3 @@ def temp_plots(dataset: Dataset):
     plot_heatwave(green, np.array(aug))
 
 
-if __name__ == "__main__":
-    if not DATASET_CACHE_PATH.is_file() or DATASET_CACHE_PATH.stat().st_size < 1024:
-        raise SystemExit("Dataset missing. Run git lfs pull from the project folder.")
-    temp_plots(Dataset())

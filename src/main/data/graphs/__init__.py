@@ -1,6 +1,5 @@
 import matplotlib.pyplot as plt
 from scipy.stats import linregress
-from src.main.data.dataset.datapoint import split_into_months
 from src.main.data.dataset.dataset import Dataset
 import numpy as np
 import statsmodels.api as sm
@@ -59,4 +58,4 @@ def plot_all(dataset: Dataset):
     plot_basic_correlation("Latitude vs greenery", latitude, greenery)
     plot_basic_correlation("Longitude vs greenery", longitude, greenery)
 
-    plot_temperature_vs_greenery("testtest",greenery, latitude, longitude, temperature)
+    plot_temperature_vs_greenery("Example",greenery, latitude, longitude, temperature)
